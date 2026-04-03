@@ -1,18 +1,18 @@
 {
-  "name": "@caffeine/template-app",
+  "name": "dukaan-udhaar",
+  "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=16.0.0",
-    "pnpm": ">=7.0.0",
-    "npm": "please use pnpm"
-  },
   "scripts": {
-    "build": "pnpm -r --if-present run build",
-    "typecheck": "pnpm -r --if-present run typecheck",
-    "check": "pnpm -r --if-present run check",
-    "fix": "pnpm -r --if-present run fix"
+    "postinstall": "npm install --prefix src/frontend",
+    "build": "npm --prefix src/frontend run build",
+    "start": "node server.js",
+    "dev:frontend": "npm --prefix src/frontend run dev",
+    "typecheck": "npm --prefix src/frontend run typecheck",
+    "check": "npm --prefix src/frontend run check"
   },
-  "devDependencies": {
-    "sharp": "^0.34.4"
+  "dependencies": {
+    "better-sqlite3": "^11.9.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
   }
 }
